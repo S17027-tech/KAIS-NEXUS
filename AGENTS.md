@@ -1,0 +1,2 @@
+# Contributor instructions
+Keep the project synthetic-only and dependency-free by default. Preserve the eight roles, transparent routing, manual KAPI scores and explicit review boundaries. Do not enable live SDK calls, add secrets or real records, or expose the loopback server. Run `python -m unittest discover -v` before submitting code changes. Do not equate rule checks with independent review or production approval.
