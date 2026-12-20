@@ -18,7 +18,7 @@ Use `--domain-only` for a single role. The default calls the selected domain rol
 ## Limits and tests
 - Direct HTTP to fixed IPv4 loopback only, no remote hostname, proxy, redirect following, credentials or model pulling.
 - Only /api/tags and /api/chat are allowed. Request/response byte bounds, 192 requested output tokens per call, limited context, socket timeout and best-effort session deadline. Invalid outputs or a failed check stop the sequence; no automatic fallback to paid models.
-- Mock transport and actual loopback HTTP simulator exercised; no genuine local model inference was executed because the runtime and weights are absent in the development environment. Mock HTTP is not proof of local model quality or actual server cloud policy.
+- Actual local inference was exercised with Ollama 0.40.25 and the pinned Qwen2.5 1.5B Instruct model. See [the pilot report](LOCAL_MODEL_TEST.md). Strict JSON schema and independent client validation are applied; accepted structure does not imply correct advice.
 - Zero API fees for simulator testing; a real local run uses the operator's hardware/electricity. No paid provider or costs are configured.
 - See official API documentation: https://docs.ollama.com/quickstart and https://docs.ollama.com/api/chat .
 - Preserve V3.0 branch and main. Roll back by not invoking the optional module and using V3.0. No database migration, secrets, state persistence or installed skills changes.

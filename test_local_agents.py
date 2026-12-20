@@ -86,6 +86,9 @@ class WireTests(unittest.TestCase):
         self.assertEqual(r['role'],'lead')
         self.assertEqual(self.requests,['/api/tags','/api/chat'])
         self.assertNotIn('tools',self.last)
+        self.assertEqual(self.last['format']['properties']['role']['enum'],['lead'])
+        self.assertEqual(self.last['format']['properties']['concerns']['type'],'array')
+        self.assertFalse(self.last['format']['additionalProperties'])
         self.assertFalse(self.last['stream'])
         self.assertEqual(self.last['options']['num_predict'],192)
     def test_remote_reject(self):
