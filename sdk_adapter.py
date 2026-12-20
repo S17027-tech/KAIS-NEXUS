@@ -15,4 +15,4 @@ def simulate(kind):
     """Local execution only; never sends prompts, even when API key exists."""
     return run(fixture(kind))
 def run_live(*args,**kwargs):
-    raise PermissionError('Live SDK execution disabled in Prototype 02. Separate approval, reviewed release, budget and SDK validation required.')
+    raise PermissionError('Live SDK execution disabled in V2.1 Hybrid Lab. Separate approval, reviewed release, budget and SDK validation required.')

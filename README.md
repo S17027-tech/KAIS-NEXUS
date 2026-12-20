@@ -1,6 +1,6 @@
 # KAIS NEXUS
 
-**An offline, evidence-first workflow orchestration prototype.**   
+**V3.0 RC1 — an offline, evidence-first workflow orchestration prototype.**
 [العربية](README_AR.md) · [Operating doctrine](DOCTRINE_2027.md) · [Contributing](CONTRIBUTING.md)
 
 KAIS NEXUS demonstrates accountable decision-support workflows with eight deterministic specialist roles, structured inputs, transparent routing, explicit review gates, correction records and a bilingual English/Arabic dashboard.
@@ -46,3 +46,6 @@ This is an early public prototype, not a mature production system. The eight rol
 - Document real-world feedback as it is voluntarily contributed; no adoption is claimed yet.
 
 MIT-licensed. Contributions and reproducible bug reports are welcome.
+
+## Engineering Division (V3.0 RC1)
+The eight domain roles remain intact; seven new scripted engineering roles model planning, specification, red/green checks, root-cause tracing, bounded review, fresh verification and lesson proposals. Run `python engineering.py` or the dashboard demos. V2.1 hybrid routing is preserved with 30 FCC contract-mock cases, never live FCC. The new engineering review parses illustrative snippets only, not an exhaustive diff or independent security audit. Planned parallel batches execute sequentially in the demo. Human approval remains separate. See [engineering review and upstream references](ENGINEERING_REVIEW.md).
