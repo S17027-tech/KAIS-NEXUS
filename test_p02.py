@@ -1,5 +1,6 @@
 import unittest, tempfile, threading, urllib.request, urllib.error, json, math
 from pathlib import Path
+from unittest.mock import patch
 from nexus import *
 from sdk_adapter import build_agents,run_live,simulate
 from server import make_server
@@ -53,6 +54,20 @@ class Engine(unittest.TestCase):
  def test_sdk_live_block(self):
   with self.assertRaises(PermissionError): run_live('anything')
  def test_sdk_simulated(self): self.assertEqual(simulate('growth')['api_calls'],0)
+ def test_connections_closed(self):
+  real_connect=sqlite3.connect
+  opened=[]
+  def tracked(*args,**kwargs):
+   conn=real_connect(*args,**kwargs);opened.append(conn);return conn
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/'db'
+   with patch('sqlite3.connect',side_effect=tracked):
+    s=Store(p);s.execute('waiting');s.list()
+    r={k:'synthetic example' for k in 'id date task skill error rule evidence scope root_cause action approval regression result'.split()};r['classification']='synthetic'
+    legacy.correction(p,r)
+   self.assertEqual(len(opened),4)
+   for conn in opened:
+    with self.assertRaises(sqlite3.ProgrammingError): conn.execute('SELECT 1')
  def test_store_persistence(self):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/'db';s=Store(p);s.execute('waiting');s.lesson();s.save_kapi({'accuracy':80}); e=Store(p).list(); self.assertEqual([x['category'] for x in e],['kapi','correction','task']); self.assertEqual(e[1]['payload']['result'],'pass')

@@ -1,6 +1,7 @@
 """KAIS NEXUS P02: local, deterministic, synthetic-only."""
 import json, math, sqlite3, uuid, datetime, argparse, copy
 from pathlib import Path
+from contextlib import closing
 import legacy_nexus as legacy
 ROUTES=legacy.ROUTES
 WEIGHTS=legacy.WEIGHTS
@@ -69,15 +70,15 @@ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 class Store:
     def __init__(self,path):
         self.path=path
-        with sqlite3.connect(path) as c:
+        with closing(sqlite3.connect(path)) as c, c:
             c.execute('CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, timestamp TEXT, category TEXT, payload TEXT)')
     def add(self,cat,payload):
         ident=uuid.uuid4().hex
-        with sqlite3.connect(self.path) as c:
+        with closing(sqlite3.connect(self.path)) as c, c:
             c.execute('INSERT INTO events VALUES (?,?,?,?)',(ident,now(),cat,json.dumps(payload,ensure_ascii=False,allow_nan=False)))
         return ident
     def list(self):
-        with sqlite3.connect(self.path) as c:
+        with closing(sqlite3.connect(self.path)) as c, c:
             return [{'id':i,'time':t,'category':k,'payload':json.loads(p)} for i,t,k,p in c.execute('SELECT * FROM events ORDER BY rowid DESC LIMIT 100')]
     def execute(self,kind):
         result=run(fixture(kind)); self.add('task',{'kind':kind,**result}); return result

@@ -1,3 +1,4 @@
+from contextlib import closing
 import unittest,tempfile,sqlite3
 from pathlib import Path
 from legacy_nexus import run,kapi,correction,WEIGHTS
@@ -22,5 +23,5 @@ class Tests(unittest.TestCase):
  def test_learning(self):
   with tempfile.TemporaryDirectory() as t:
    db=Path(t)/'lessons.db'; r={k:'synthetic example' for k in 'id date task skill error rule evidence scope root_cause action approval regression result'.split()}; r['classification']='synthetic'; correction(db,r)
-   with sqlite3.connect(db) as c: self.assertEqual(c.execute('SELECT count(*) FROM lessons').fetchone()[0],1)
+   with closing(sqlite3.connect(db)) as c, c: self.assertEqual(c.execute('SELECT count(*) FROM lessons').fetchone()[0],1)
 if __name__=='__main__': unittest.main()
