@@ -49,3 +49,6 @@ MIT-licensed. Contributions and reproducible bug reports are welcome.
 
 ## Engineering Division (V3.0 RC1)
 The eight domain roles remain intact; seven new scripted engineering roles model planning, specification, red/green checks, root-cause tracing, bounded review, fresh verification and lesson proposals. Run `python engineering.py` or the dashboard demos. V2.1 hybrid routing is preserved with 30 FCC contract-mock cases, never live FCC. The new engineering review parses illustrative snippets only, not an exhaustive diff or independent security audit. Planned parallel batches execute sequentially in the demo. Human approval remains separate. See [engineering review and upstream references](ENGINEERING_REVIEW.md).
+
+## Optional V3.1 local model pilot
+See [LOCAL_AGENTS.md](LOCAL_AGENTS.md) for the separate CLI-only opt-in. The core remains offline by default. No real inference verified in development; loopback protocol simulator only.
