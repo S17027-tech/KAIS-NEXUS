@@ -1,6 +1,7 @@
 """Offline deterministic prototype; no network or LLM calls."""
 import json, sqlite3, argparse
 from pathlib import Path
+from contextlib import closing
 ROUTES={'operations':'daily_operations','waiting':'port_performance','sanitation':'maritime','legislation':'legal','imsas':'imsas','opportunity':'opportunities','growth':'qa','technology':'radar'}
 WEIGHTS=dict(accuracy=25,impact=20,evidence=15,time=10,reuse=10,learning=10,security=10)
 def run(task):
@@ -25,7 +26,7 @@ def kapi(scores,critical=False):
 def correction(db,record):
     required={'id','date','task','skill','error','rule','evidence','scope','root_cause','action','approval','regression','result'}
     if not required<=record.keys() or record.get('classification')!='synthetic': raise ValueError('Incomplete or non-synthetic correction')
-    with sqlite3.connect(db) as conn:
+    with closing(sqlite3.connect(db)) as conn, conn:
         conn.execute('CREATE TABLE IF NOT EXISTS lessons(id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
         conn.execute('INSERT INTO lessons VALUES (?,?)',(record['id'],json.dumps(record,ensure_ascii=False)))
 def main():
